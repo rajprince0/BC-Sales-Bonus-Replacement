@@ -46,6 +46,7 @@ report 60513 "BCR Sales Bonus Report"
                 if StateFilter <> StateFilter::" " then
                     SetRange("Ship-to County", Format(StateFilter));
             end;
+
             trigger OnAfterGetRecord()
             begin
                 ManagerName := '';
@@ -150,6 +151,7 @@ report 60513 "BCR Sales Bonus Report"
         else
             PeriodCaption := 'Posting date: ' + DateFilterText;
     end;
+
     var
         TitleText: Text;
         PeriodCaption: Text;

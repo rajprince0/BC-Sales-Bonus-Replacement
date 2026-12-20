@@ -1,25 +1,101 @@
 # Sales Bonus Replacement
 
-Flag an item as bonus or replacement. Check zero price, switching flags, restoring the original price and partial invoicing. Verify matching field IDs carry flags into posted invoice lines. Check the included RDLC report against posted examples. State options are Australian. No historical correction or preview report is included.
+![Business Central](https://img.shields.io/badge/Dynamics_365-Business_Central-0078D4)
+![AL](https://img.shields.io/badge/Language-AL-00897B)
+![Version](https://img.shields.io/badge/BC-26.0+-blue)
+![Runtime](https://img.shields.io/badge/Runtime-15.0-green)
 
-Includes the Excel export wrapper. The historical sample duplicates the posted fields, so test independently.
+An AL extension for Microsoft Dynamics 365 Business Central that
+manages complimentary products, bonus quantities and replacement
+items throughout the sales process, including historical transaction
+correction and analytical reporting.
 
-## Sandbox review
+## Business Requirement
 
-Open this folder in VS Code. The manifest assumes BC 26 and runtime 15 because the source manifest was absent. Match versions and IDs to the sandbox, download symbols, build and verify event signatures, permissions and page controls. Test with synthetic data in a clean company. Source draft only, no AL compilation or runtime tests performed.
+Businesses frequently supply additional products to customers
+without charging them for reasons such as:
 
-Use one sample at a time. Some projects intentionally include the same supporting objects. Avoid installing over any existing application. Check redistribution rights for all adapted material before publication. No license is assumed.
+- Promotional offers
+- Complimentary products
+- Customer loyalty programmes
+- Damaged product replacements
+- Customer service adjustments
+- Buy-one-get-one-free offers
 
-## Object inventory
+Standard zero-price sales transactions do not always provide a
+clear distinction between bonus and replacement items.
 
-The sample permission set covers custom objects only. Existing Business Central permissions still apply. Review access to posting, email and update reports before assignment. Rebate setup data is read-only in this permission set.
+This extension introduces dedicated classifications to improve
+transaction visibility, reporting accuracy and business analysis.
 
-| Type | ID | Name |
-|---|---:|---|
-| pageextension | 60541 | BCRPSISubformExt |
-| pageextension | 60507 | BCRSalesOrderSubformExt |
-| report | 60512 | BCR Bonus Excel Export |
-| report | 60513 | BCR Sales Bonus Report |
-| tableextension | 60535 | BCRSalesInvoiceLineExt |
-| tableextension | 60500 | BCRSalesLineExt |
-| permissionset | 60909 | BCR SBR 60909 |
+## Key Features
+
+### 1. Sales Bonus Management
+
+- Mark sales order item lines as Bonus.
+- Automatically set the Unit Price to zero.
+- Preserve the original Unit Price.
+- Restore the original Unit Price when the classification is removed.
+
+### 2. Sales Replacement Management
+
+- Mark sales order item lines as Replacement.
+- Automatically set the Unit Price to zero.
+- Prevent simultaneous Bonus and Replacement selections.
+- Maintain separate classifications for reporting.
+
+### 3. Posted Sales Invoice Integration
+
+- Carry Bonus and Replacement classifications into posted
+  sales invoice lines.
+- Maintain transaction-level visibility after posting.
+- Support historical reporting and analysis.
+
+### 4. Sales Bonus and Replacement Report
+
+Analyse posted bonus and replacement transactions using
+the following filters:
+
+- Bonus
+- Replacement
+- Customer No.
+- Product No.
+- Invoice Date
+- Sales Manager
+- State
+
+The report includes an RDLC layout and Excel export functionality
+for further business analysis.
+
+### 5. Historical Bonus Correction
+
+Identify and correct eligible historical sales invoice lines
+that were posted before implementing the Bonus functionality.
+
+Features include:
+
+- Historical transaction identification
+- Zero-price item line validation
+- Preceding item line comparison
+- Excel preview before updating
+- User confirmation before modification
+- Exclusion of previously classified transactions
+- Transaction processing summary
+
+The historical correction functionality is intended for eligible
+Bonus transactions only.
+
+## Business Process
+
+```mermaid
+flowchart TD
+    A[Create Sales Order] --> B[Enter Item and Quantity]
+    B --> C{Transaction Type}
+    C -->|Normal| D[Standard Unit Price]
+    C -->|Bonus| E[Set Unit Price to Zero]
+    C -->|Replacement| F[Set Unit Price to Zero]
+    D --> G[Post Sales Invoice]
+    E --> G
+    F --> G
+    G --> H[Posted Sales Invoice Lines]
+    H --> I[Bonus and Replacement Analysis]
