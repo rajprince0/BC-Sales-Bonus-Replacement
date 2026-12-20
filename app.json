@@ -1,0 +1,15 @@
+{
+    "id": "1ba4ba22-7eba-5bb6-82ab-a5ffc3d4bbf7",
+    "name": "BCR Sales Bonus Replacement",
+    "publisher": "Business Central with Raj",
+    "version": "1.0.0.0",
+    "platform": "1.0.0.0",
+    "application": "26.0.0.0",
+    "runtime": "15.0",
+    "idRanges": [
+        {
+            "from": 60000,
+            "to": 80999
+        }
+    ]
+}
